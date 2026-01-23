@@ -22,9 +22,8 @@ public class EmployeeController {
         return employeeService.getEmployee(id);
     }
     @PostMapping
-    public ResponseEntity<String> addEmployee(@Valid @RequestBody Employee emp) {
-        employeeService.addEmployee(emp);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Employee added");
+    public Employee addEmployee(@RequestBody Employee emp){
+        return employeeService.addEmployee(emp);
     }
     @GetMapping("/all")
     public List <Employee> getAllEmployees(){

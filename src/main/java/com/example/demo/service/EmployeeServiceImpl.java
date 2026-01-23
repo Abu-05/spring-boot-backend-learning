@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import java.util.HashMap;
 import java.util.List;
 import com.example.demo.model.Employee;
 import com.example.demo.repository.EmployeeRepository;
@@ -15,16 +16,13 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Employee getEmployee(int empId) {
-        return employeeRepository.findById(empId);
+    public Employee getEmployee(int id){
+        return employeeRepository.findById(id)
+            .orElseThrow(()-> new RuntimeException("Employee not found with id: " + id));
     }
-
-    @Override
-    public Employee addEmployee(Employee emp) {
-         employeeRepository.save(emp);
-         return emp;
+    public Employee addEmployee(Employee emp){
+        return employeeRepository.save(emp);
     }
-    @Override
     public List<Employee> getAllEmployees(){
         return employeeRepository.findAll();
     }

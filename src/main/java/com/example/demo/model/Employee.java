@@ -1,21 +1,25 @@
 package com.example.demo.model;
-
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@Entity
+@Table(name="employee")
 public class Employee {
-
+    @Id
     @NotNull(message = "Employee ID is required")
-    private int empId;
+    private Integer empId;
 
     @NotBlank(message = "Employee name cannot be empty")
     private String empName;
 
     @Min(value = 1,message = "Salary must be grater than 0")
-    private int salary;
+    private Integer salary;
+    protected Employee() {
+    }
 
-    public int getEmpId() {
+    public Integer getEmpId() {
         return empId;
     }
 
@@ -23,11 +27,11 @@ public class Employee {
         return empName;
     }
 
-    public int getSalary() {
+    public Integer getSalary() {
         return salary;
     }
 
-    public Employee(int empId, String empName, int salary) {
+    public Employee(Integer empId, String empName, Integer salary) {
         this.empId = empId;
         this.empName = empName;
         this.salary = salary;
