@@ -1,8 +1,9 @@
 package com.example.demo.service;
-
+import java.util.List;
 import com.example.demo.model.Employee;
 
 public interface EmployeeService {
     Employee getEmployee(int empId);
-    void addEmployee(Employee emp);
+    Employee addEmployee(Employee emp);
+    List <Employee> getAllEmployees();
 }

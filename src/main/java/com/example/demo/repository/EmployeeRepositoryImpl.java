@@ -30,4 +30,8 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
     public void save(Employee emp){
         employees.add(emp);
     }
+    @Override
+    public List<Employee> findAll(){
+        return employees;
+    }
 }
